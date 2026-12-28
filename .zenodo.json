@@ -1,0 +1,26 @@
+{
+  "title": "A Log-Free Cube-Root Lower Bound for Chowla's Cosine Problem",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-28",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "description": "For every nonempty finite set A of distinct positive integers, the negative minimum over real x of the sum of cos(2πax) over a in A is at least c times the cube root of the cardinality of A. The constant c is absolute and explicit. The proof combines an inequality on triples summing to zero on the circle with a restriction estimate for dyadic convolutions with odd kernels. The bound has no logarithmic loss and places no restriction on the diameter of A. The preprint includes an example with cubic defect and a separate scalar proof of a weaker bound with a logarithmic loss.",
+  "keywords": [
+    "Chowla's cosine problem",
+    "cosine sums",
+    "Fourier analysis",
+    "square functions",
+    "trigonometric polynomials"
+  ],
+  "language": "eng"
+}
