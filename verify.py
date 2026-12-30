@@ -3,7 +3,7 @@
 
 Run with Python 3.8 or later. These checks use integers and rational numbers.
 They illustrate finite identities and check constants. The continuum
-estimates and the general theorem are proved in the accompanying paper.
+estimates and the general results are proved in the accompanying paper.
 """
 
 from collections import Counter
@@ -26,35 +26,184 @@ def constant_checks():
     check(4*(3*pi_hi+(3*pi_hi/4)**2) < 64)
     check(4*64 == 256 and 4*2*pi_hi*(2*5+2*64) < 4096)
     check(256//16 == 16 and 4096//16 == 256)
-    check(4*256 == 1024 and 32*(Q(2, 3)+2) < 96)
+    check(4*256 == 1024)
     c1 = 1 << 13
     check(8+3+4*(2*512+2*32) < c1)
-    check(4*pi_hi < 512 and 2*192**2 < 512**2)
-    # Bound the Lagrange interpolation factor using r^r/r! <= e^r.
+    # Count modes by residue, using pi > 3.
+    check(3*Q(4, 3)**2 < 3**2)
     check(2*8*e_hi < 64)
-    delta, k, eps, radius = Q(1, 4096), 32, Q(1, 1024), 1 << 16
-    offsets = 2*k+1
+    delta, left, right = Q(1, 4096), 8, 14
+    eps, radius = Q(1, 256), 1 << 14
+    offsets = left+right+1
     check(34*delta <= Q(1, 8)**2)
-    check(Q(1024, 1 << (k//2))/(root_lo-1) < Q(1, 8))
-    check(offsets == 65 and offsets*eps <= Q(1, 8))
+    check(4*pi_hi/(1 << left)+Q(3, 1 << (right//2))/(root_lo-1) < Q(1, 8))
+    check(offsets == 23 and offsets*eps <= Q(1, 8))
     check(Q(32, radius) == eps/2)
-    check((1 << (k+1))+4*radius <= 1 << 34)
-    check(delta/(1+2*radius*(1 << k)) >= Q(1, 1 << 62))
-    check(3+2*radius*(1 << k) <= 1 << 50)
-    r = 1 << 108
-    check((64 << 62) == 1 << 68 and 2*pi_hi*(1 << 34) < 1 << 37)
-    check(68+37 == 105 and Q(e_hi << 105, r) <= Q(1, 2))
-    check(26-r <= -11 and Q(1, 1 << 11) == eps/2)
-    # Compare exponents of two for B_* and C_0.
-    log_b, log_c0 = 25+68*r, 1 << 116
+    check((1 << (right+1))+4*radius <= 1 << 17)
+    check(delta/(1+2*radius*(1 << left)) >= Q(1, 1 << 36))
+    check(3+2*radius*(1 << left) <= 1 << 24)
+    r = 1 << 23
+    check((64 << 36) == 1 << 42)
+    check(2*(1 << 12)*(1+2*pi_hi*(1 << 17)) <= 1 << 34)
+    check(2*pi_hi*e_hi*(1 << 17)/r <= Q(1, 2))
+    check(34-r <= -9 and Q(1, 1 << 9) == eps/2)
+    log_b, log_c0 = 12+42*r, 1 << 30
     check(Q(8, 5) <= 2 and 1+Q(16, 5) <= 5 and 4+25 <= 32)
-    check(offsets <= 1 << 7)
-    check(5+2*(7+log_b) == 69+136*r <= 256*r == log_c0)
+    check(offsets <= 1 << 5)
+    check(5+2*(5+log_b) == 39+84*r <= 128*r == log_c0)
     check(Q(16, 32) == Q(1, 2) and 20*32 == 640)
     check(8*(9+640*c1**2) < 1 << 40 and 40 < log_c0)
     # The scalar argument has N=2*n and m=2*M(A).
     check(7**2*150 == 7350 and 7350*2**3 == 2*29400)
     print("kernel, localization, absorption and scalar constants passed")
+
+
+def resolvent_checks():
+    """Exact checks of algebra in the resolvent arguments."""
+    coeff = [Q(0)]*6
+    for k, a in enumerate([1, 2, Q(2, 3), Q(1, 4)], 1):
+        coeff[k-1] -= a
+        coeff[k] += 2*a
+        coeff[k+1] -= Q(k, k+2)*a
+    check(coeff == [-1, 0, 3, Q(1, 12), Q(1, 10), -Q(1, 6)])
+    check(coeff[-1] < 0 < min(coeff[3], sum(coeff[3:])))
+    check(Q(1, 2)*Q(1, 4) == Q(3, 4)*Q(1, 6))
+    check(36*(1-Q(1, 9)-Q(3, 4)) == 5)
+    check(36*(1-Q(2, 9)) == 28 and 36*Q(1, 9) == 4)
+    check(sum(Q(29, 10)**j/factorial(j) for j in range(9)) > 18)
+    check(28*Q(29, 10)+Q(4*17, 18) < 5*17)
+    check(3*17 == 51 and 51*2**3 == 204*2)
+    # Check polynomial identities beyond their respective degrees.
+    for i in range(6):
+        s = Q(i, 5)
+        check((1+2*s)*(2+s)-9*s == 2*(1-s)**2)
+        check(2*(1-s)**4-3*s+18*s**3 ==
+              Q(34, 27)-Q(23, 3)*s+12*s**2
+              + 10*(s-Q(1, 3))**2*(s+Q(2, 3))+2*s**4)
+        check((Q(1, 4)+Q(3, 4)/(1+4*s))/(1+s) == 1/(1+4*s))
+    check(Q(23, 3)**2-4*12*Q(34, 27) < 0)
+    root_hi = Q(99, 70)
+    check(root_hi**2 > 2)
+    check(Q(4, 27)-Q(1, 8) == Q(5, 216))
+    check((1-Q(1, 1024))*Q(4, 27) > Q(1, 8)+(root_hi+Q(1, 18))/64)
+    eps = Q(1, 65)
+    check((1+eps)/(1-eps) == Q(33, 32))
+    check(Q(33, 32)*eps**2/(1-eps**2) == Q(1, 64)**2)
+    for a in product((64, 65, 66), repeat=5):
+        mu = Q(sum(x*x for x in a), sum(a))
+        c = [x/mu for x in a]
+        mass = sum(x*x for x in c)
+        check(sum(c) == mass)
+        check(64**2*sum(x*x*(x-1)**2 for x in c) <= mass)
+    print("resolvent, height, Hessian and coefficient checks passed")
+
+
+def chain_checks():
+    """A two-state reversible model of the conditional expectations."""
+    def average(v, sign, multiplier):
+        return (v[0]+v[1]+sign*multiplier*(v[1]-v[0]))/2
+
+    def phi(a, x):
+        return (x*x-max(x-a, 0)**2)/2
+
+    times = [Q(1, 4), Q(1, 2), Q(1), Q(2), Q(4)]
+    r = [1/(1+t*t) for t in times]
+    p = [Q(1, 4)+Q(3, 4)*a for a in r[1:]]
+    check(all(x*y == z for x, y, z in zip(r, p, r[1:])))
+    for f, w in product([(0, 8), (1, 3), (2, 2)], [(1, 0), (0, 3), (2, 2)]):
+        gap = actual = bound = total = 0
+        for path in product((-1, 1), repeat=len(r)):
+            prob = Q(1, 2)
+            for x, y, b in zip(path, path[1:], p):
+                prob *= (1+x*y*b)/2
+            total += prob
+            u = [average(f, x, a) for x, a in zip(path, r)]
+            z = [average(w, x, a) for x, a in zip(path, r)]
+            partial = 0
+            for i, b in enumerate(p):
+                level = 2*max(z[i+1:])
+                values = [phi(level, average(f, x, r[i])) for x in (-1, 1)]
+                conditional = average(values, path[i+1], b)-phi(level, u[i+1])
+                check(conditional >= 0)
+                gap += prob*conditional
+                partial += phi(level, u[i])-phi(level, u[i+1])
+            check(partial <= 2*u[0]*max(z))
+            actual += prob*partial
+            bound += prob*2*u[0]*max(z)
+        check(total == 1 and 0 <= actual == gap <= bound)
+    print("reverse conditional expectations and threshold telescoping passed")
+
+
+def phase_checks():
+    """Check the numerical estimates and the nonsymmetric triangle expansion."""
+    check(Q(5, 24)**2*24 > 1 and 3**2 < 12)
+    check(Q(1, 2)+Q(5, 24)+Q(1, 24*3) < Q(3, 4))
+    for j in range(5):
+        x = Q(j, 4)
+        check(Q(1, 24)-x/3+2*x*x/3 == (1-4*x)**2/24)
+        check((1-x*x/2)**2+x*x/4 == 1-x*x*(3-x*x)/4)
+    check(Q(3, 8)+Q(1, 2) == Q(7, 8))
+    check(Q(1, 64)/(Q(7, 8)+Q(1, 6)) == Q(3, 200))
+    check(sum(Q(6)**j/factorial(j) for j in range(14)) > 401)
+    check(6 == Q(3*400, 200) and Q(22, 7)**2 < 10)
+    check(8000*4 == 4000*8 == 32000 < 14**4)
+    # On Z/5 use counting measure, without normalizing by the group order.
+    # The fields need no spectral constraints for the square expansion.
+    u, H, r = (2, 3, 5, 1, 4), (7, 2, 3, 3, 2), (0, 1, -2, 2, -1)
+    n = len(u)
+    check(any(u[i] != u[-i] for i in range(n)))
+    check(all(H[i] == H[-i] and r[i] == -r[-i] for i in range(n)))
+    cases = nonzero = 0
+    for q in product((-1, 0, 1), repeat=n):
+        diag = pair = cross = third = 0
+        direct = [0, 0, 0]
+        for i, j in product(range(n), repeat=2):
+            mass = u[i]*u[j]*H[i-j]
+            diag += mass*q[i]**2
+            pair += mass*q[i]*q[j]
+            cross += mass*q[i]*r[i-j]
+            third += mass*r[i-j]**2
+            for k, z in enumerate((-1, 0, 1)):
+                direct[k] += mass*(q[i]-q[j]-z*r[i-j])**2
+        check(direct == [2*(diag-pair)-4*z*cross+z*z*third for z in (-1, 0, 1)])
+        check(2*cross**2 <= (diag-pair)*third)
+        cases += 1
+        nonzero += int(cross != 0)
+    check(cases == 243 and nonzero > 0)
+    print("phase triangle tests", cases, "nonzero cross terms", nonzero)
+
+
+def amplitude_checks():
+    """Heights in a single smoothing and the fourth-moment normalization."""
+    # 3(2+a)(1+a+a^2/2)-5(1+a)^2 = 1-a+a^2+3a^3/2.
+    for a in (Q(0), Q(1, 4), Q(1, 2), Q(1)):
+        check(3*(2+a)*(1+a+a*a/2)-5*(1+a)**2 == 1-a+a*a+3*a**3/2)
+    check(4*Q(22, 7)**2*Q(3, 5)*Q(99, 70)*2 < 68)
+    check(68+Q(1, 2) < 69)
+    check(Q(1, 56)-Q(69, 4096) > Q(1, 1024))
+    check(sum(Q(139, 200)**j/factorial(j) for j in range(6)) > 2)
+    check(10001 < 2**14 and 14*Q(139, 200) < Q(10000, 1024))
+    check(50000*16 < 30**4)
+    cases = 0
+    for p in product((16383, 16384, 16385), repeat=5):
+        s2, s4, s6 = [sum(a**i for a in p) for i in (2, 4, 6)]
+        # x_a is the square of a normalized amplitude.
+        x = [Q(a*a*s2, s4) for a in p]
+        check(sum(x) == sum(t*t for t in x))
+        ratio = sum(t*(t-1)**2 for t in x)/sum(x)
+        check(ratio == Q(s2*s6, s4*s4)-1 <= Q(1, 2**24))
+        cases += 1
+    # For the two consecutive sign polynomials the sum of autocorrelations
+    # has no nonzero lags. The corresponding modulus bound holds for all x.
+    p = q = [1]
+    for j in range(9):
+        size = 2**j
+        check(len(p) == len(q) == size)
+        for k in range(size):
+            check(sum(p[i]*p[i+k]+q[i]*q[i+k] for i in range(size-k))
+                  == (0 if k else 2*size))
+        p, q = p+q, p+[-z for z in q]
+    print("amplitude normalizations", cases, "and consecutive sign blocks through 256")
 
 
 def autocorr(v):
@@ -468,6 +617,10 @@ def truncation_checks():
 
 if __name__ == "__main__":
     constant_checks()
+    resolvent_checks()
+    chain_checks()
+    phase_checks()
+    amplitude_checks()
     controls()
     block_checks()
     obstruction_checks()

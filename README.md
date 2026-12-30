@@ -1,26 +1,27 @@
 # A Log-Free Cube-Root Lower Bound for Chowla's Cosine Problem
 
 Peiwei Wu and Qian Peng  
-December 28, 2026 · Version 1.0.0
+First release on December 28, 2026 · Version 1.0.0
 
 Qian Peng is the corresponding author. Contact [qianpeng@student.unimelb.edu.au](mailto:qianpeng@student.unimelb.edu.au).
 
-[Read the preprint](main.pdf) or [open the LaTeX source](main.tex).
+**Expanded source, December 30, 2026.** [Read the current manuscript source](main.tex). The [supplied PDF](main.pdf) is the original first release. It contains the dyadic proof for unit coefficients. The expanded source adds the explicit bound below, results on negative values and phases, and a revised proof of the restriction estimate in Appendix A. The work on smoothing and reverse maximal estimates in this expansion benefited from Xiyu Hu's approach to Chowla's cosine problem.
 
-## Result
+## Results in the expanded source
 
-For every nonempty finite set $A$ of distinct positive integers,
+For every nonempty finite set $A$ of positive integers, put $n=|A|$ and $F_A(x)=\sum_{a\in A}\cos(2\pi ax)$. With $M(A)=-\min_{\mathbb R}F_A$ and $m=2M(A)$ we prove
 
 $$
--\min_{x\in\mathbb R}\sum_{a\in A}\cos(2\pi ax)
-\ge c\,|A|^{1/3},\qquad c=2^{-2^{116}}.
+2n<51m(m-1)\|F_A\|_1,\qquad M(A)>(n/204)^{1/3}.
 $$
 
-The estimate has no logarithmic loss and no diameter restriction. The explicit constant is conservative. The proof uses a common measure on triples summing to zero and a square function built from odd convolution kernels.
+All circle integrals use probability measure. No bound depends on the largest frequency.
 
-Section 7 gives an example for which the untruncated defect grows cubically. This limits what the defect estimate can prove. The example has square-root depth, so it gives no evidence that the exponent $1/3$ is optimal. Appendix A gives a shorter proof of a weaker estimate with a logarithmic loss.
+* For $C(x)=\sum_{a\in A}d_a\cos(2\pi ax)$ with arbitrary $64/65\le d_a\le66/65$, the integral $\int_0^\infty s^2|\{x\in[0,1): C(x)<-s\}|^2\,ds$ is bounded below by an absolute positive multiple of $n$. The order is sharp on consecutive frequencies with unit coefficients.
+* For $C_\theta(x)=\sum_{a\in A}\cos(2\pi ax+\theta_a)$ with arbitrary real phases, put $D_\theta=\min(\max C_\theta,-\min C_\theta)$. Then $n<32000D_\theta^2\min(M(A),D_\theta^2)$, so both extrema have magnitude greater than $n^{1/4}/14$. For $A=\{1,\ldots,n\}$ the least possible $D_\theta$ has order $\sqrt n$.
+* With positive amplitudes $p_a$ and arbitrary phases, put $S_j=\sum_{a\in A}p_a^j$. If $S_2 S_6\le(1+2^{-24})S_4^2$, the maximum and negative minimum of the weighted sum both exceed $S_4^{1/4}/30$.
 
-The [prime-square counterexample reported by Zhang](https://github.com/shengtongz/chowla-cosine-counterexample) rules out a uniform positive constant times the square root of the cardinality. The optimal growth rate of the smallest possible depth remains open.
+The main proof tests a convolution inequality using derivatives of exponential averages. The phase argument uses the autocorrelation on one edge of the triangle. Appendix A gives an independent proof of the cube-root exponent with all phases zero via odd Fourier bands restricted to arbitrary measurable supports. Its cubic-defect example limits that argument. It leaves the optimal depth exponent undetermined. Appendix B gives a scalar comparison with logarithmic loss.
 
 ## Exact checks
 
@@ -35,6 +36,8 @@ A successful run prints `All checks passed.` and exits with status 0. The checks
 | Check | Coverage |
 | --- | --- |
 | Constants | Kernel bounds, scale separation, interpolation, truncation and absorption. Large powers are compared through their exponents. |
+| Resolvents and tails | Polynomial coefficients in the derivative estimates, Hessian bounds, 243 coefficient lists and nine two-state examples with 32 paths each. |
+| Phases | All 243 test fields on a fixed asymmetric five-point triangle model, 243 amplitude lists and sign blocks of lengths 1 through 256 in powers of two. |
 | Positivity | Stars with positive leaves, the signed exception for intervals and 1,458 signed translate tests. |
 | Sparse Haar estimate | 13,134 tree and threshold cases, plus three tests on a depth-20 tree at the proof's density threshold. |
 | Triple measure | 126 vector tests and 4,032 sign and spectrum tests on the product of two cyclic groups of order four. |
@@ -64,8 +67,8 @@ On systems with GNU coreutils, use `sha256sum -c SHA256SUMS.txt`. The manifest c
 
 ## Citation
 
-Peiwei Wu and Qian Peng. *A Log-Free Cube-Root Lower Bound for Chowla's Cosine Problem*. Unpublished preprint, December 28, 2026. The [citation metadata](CITATION.cff) identifies the verification software and gives the preprint as the preferred citation. The [Zenodo metadata](.zenodo.json) describes the preprint.
+Peiwei Wu and Qian Peng. *A Log-Free Cube-Root Lower Bound for Chowla's Cosine Problem*. First release, December 28, 2026. The [citation metadata](CITATION.cff) identifies the verification software and gives the preprint as the preferred citation. The [Zenodo metadata](.zenodo.json) describes the preprint.
 
-## Author contributions and AI disclosure
+## Author contributions and use of AI
 
 Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.

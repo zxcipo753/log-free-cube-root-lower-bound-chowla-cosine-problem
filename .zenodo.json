@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-28",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "creators": [
     {
       "name": "Wu, Peiwei",
@@ -14,7 +14,7 @@
       "orcid": "0009-0009-2486-2485"
     }
   ],
-  "description": "For every nonempty finite set A of distinct positive integers, the negative minimum over real x of the sum of cos(2πax) over a in A is at least c times the cube root of the cardinality of A. The constant c is absolute and explicit. The proof combines an inequality on triples summing to zero on the circle with a restriction estimate for dyadic convolutions with odd kernels. The bound has no logarithmic loss and places no restriction on the diameter of A. The preprint includes an example with cubic defect and a separate scalar proof of a weaker bound with a logarithmic loss.",
+  "description": "For every nonempty finite set A of n positive integers, the negative minimum of the sum of cos(2πax) over A exceeds (n/204)^(1/3), independently of the largest frequency. The expanded manuscript bounds the negative tail for variable positive coefficients and gives a two-sided bound for arbitrary real phases with unit amplitudes. Both extrema then have magnitude greater than n^(1/4)/14. The proofs use smoothing by exponential kernels and an inequality on triples. The first release of December 28, 2026 gives a separate proof of the cube-root exponent using odd Fourier bands. The expanded source of December 30, 2026 retains this argument and its cubic-defect example.",
   "keywords": [
     "Chowla's cosine problem",
     "cosine sums",

@@ -2,7 +2,7 @@ cff-version: 1.2.0
 type: software
 message: "Please cite the accompanying preprint when using the verification code."
 title: "A Log-Free Cube-Root Lower Bound for Chowla's Cosine Problem"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-28"
 authors:
   - family-names: Wu
@@ -18,8 +18,9 @@ contact:
     orcid: "https://orcid.org/0009-0009-2486-2485"
     email: qianpeng@student.unimelb.edu.au
 abstract: >-
-  Exact arithmetic checks for the constants, dyadic estimates, convolution
-  identities and cubic-defect example in the accompanying preprint.
+  Exact arithmetic checks for the resolvent estimates, coefficient
+  normalizations, triangle identities, dyadic bounds and cubic-defect
+  example in the accompanying preprint. The proofs are analytic.
 keywords:
   - Chowla's cosine problem
   - cosine sums

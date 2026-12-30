@@ -12,7 +12,7 @@
   pdftitle={A Log-Free Cube-Root Lower Bound for Chowla's Cosine Problem},
   pdfauthor={Peiwei Wu and Qian Peng},
   pdfsubject={Lower bounds for the depth of cosine sums with distinct positive integer frequencies},
-  pdfkeywords={Chowla's cosine problem, cosine sums, square functions, Fourier analysis}
+  pdfkeywords={Chowla's cosine problem, cosine sums, resolvents, square functions, Fourier analysis}
 }
 \ifdefined\pdfgentounicode
 \input{glyphtounicode}
@@ -47,93 +47,940 @@
 \vspace{-0.8em}
 
 \begin{abstract}
-For every nonempty finite set \(A\) of distinct positive integers, we prove
+For every nonempty finite set \(A\) of positive integers we prove
 \[
-  -\min_{x\in\R}\sum_{a\in A}\cos(2\pi ax)\ \ge\ c\,|A|^{1/3}
+ -\min_{x\in\mathbb R}\sum_{a\in A}\cos(2\pi ax)>(|A|/204)^{1/3}.
 \]
-with an explicit absolute constant \(c>0\) and no restriction on the
-diameter of \(A\). We shift the cosine sum to make it nonnegative.
-On triples \(x+y+z=0\) in \(\R/\Z\) we compare the shifted sum with a
-vector of sine sums. We construct dyadic convolution operators with
-odd kernels and show that if \(h\in L^2\) vanishes outside a measurable
-set \(E\), its mean and the restrictions of the convolutions to \(E\)
-control \(\|h\|_2\). This allows a single truncation of the vector
-regardless of the number of frequency bands.
+If \(64/65\le d_a\le66/65\) and
+\(C(x)=\sum_{a\in A}d_a\cos(2\pi ax)\), then
+\(\int_0^\infty s^2|\{x\in[0,1):C(x)<-s\}|^2\,ds\gg |A|\)
+with an absolute constant. With unit coefficients and arbitrary real
+phases, the maximum and the negative minimum both exceed
+\(|A|^{1/4}/14\). All bounds are independent of the largest frequency.
+We test a convolution inequality on triples with a derivative
+of the twice smoothed sum. For the exponential kernel the resulting
+energy has a bounded density as a function of the height of that sum.
+An independent proof of the cube-root exponent for unit coefficients
+without phases uses odd Fourier bands observed on arbitrary
+measurable supports.
 \end{abstract}
 
-\section{The minimum of a cosine sum}\label{sec:intro}
+\section{The minimum and the negative tail}\label{sec:intro}
 
-For a nonempty finite \(A\subset\Z_{>0}\), let
+Write \(\T=\R/\Z\) with probability Haar measure. For a nonempty finite
+set \(A\subset\Z_{>0}\) put
 \[
  F_A(x)=\sum_{a\in A}\cos(2\pi ax),\qquad
- M(A)=-\min_{x\in\R}F_A(x),\qquad
- \lambda(n)=\inf_{|A|=n}M(A).
+ M(A)=-\min_{\T}F_A,\qquad
+ \lambda(n)=\inf_{|A|=n} M(A).
 \]
-The depth \(M(A)\) measures how far \(F_A\) falls below its mean of zero.
-Chowla's cosine problem asks for the order of \(\lambda(n)\).
+Periodicity gives the same minimum on \(\R\). Chowla's cosine problem
+asks for the order of \(\lambda(n)\).
 
 \begin{theorem}\label{thm:main}
-Every nonempty finite set \(A\) of distinct positive integers satisfies
+For every such \(A\), with \(m=2M(A)\) and \(\ell=\|F_A\|_1\),
 \[
- M(A)\ge c\,|A|^{1/3},\qquad c=2^{-2^{116}}.
+ 2|A|<51m(m-1)\ell,\qquad
+ M(A)>(|A|/204)^{1/3}.
 \]
 \end{theorem}
 
-Jin, Milojevi\'c, Tomon and Zhang~\cite{jmtz} obtained the polynomial
-bound \(\lambda(n)\ge n^{1/10-o(1)}\) by spectral graph theory.
-Yip~\cite[Theorem~1.24]{yip} refined that approach to give
-\(\lambda(n)\gg n^{1/6.43}\). By a different method,
-Bedert~\cite{bedert} obtained \(n^{1/5-o(1)}\).
-Shankar~\cite{shankar5,shankar4} successively proved
+To measure how often the sum takes large negative values, define
+for \(g\ge0\)
 \[
- \lambda(n)\gg n^{1/5}
- \qquad\text{and}\qquad
- \lambda(n)\gg \bigl(n/\log(2n)\bigr)^{1/4}.
+ \mathcal L(g)=\int_0^\infty s^2|\{g>s\}|^2\,ds
+ =\frac13\iint_{\T^2}\min(g(x),g(y))^3\,dx\,dy .
 \]
-Correia~\cite[Theorem~1]{correia} gives the log-free bound
+Thus \(\mathcal L(g)\) measures the depth exceeded at \emph{both} of
+two independent points. Write \(C_-=\max(-C,0)\).
+
+\begin{theorem}\label{thm:tail}
+For every nonempty finite \(A\subset\Z_{>0}\) and every choice of
+real \(64/65\le d_a\le66/65\), put
+\(C(x)=\sum_{a\in A}d_a\cos(2\pi ax)\). Then
+\[
+ \mathcal L(C_-)\gg |A|
+\]
+with an absolute implied constant.
+
+More generally, let \(d_a>0\), \(\mu=\sum_A d_a^2/\sum_A d_a\)
+and \(c_a=d_a/\mu\). If
+\begin{equation}\label{eq:mom}
+ \max_A c_a\le M,\qquad
+ \sum_A c_a^2(c_a-1)^2\le 64^{-2}\sum_A c_a^2 ,
+\end{equation}
+then \(\mathcal L(C_-)\gg_M \mu\sum_A d_a^2\).
+\end{theorem}
+
+For weights in the stated interval this gives \(|A|\ll\|C_-\|_\infty\|C_-\|_1^2\) and
+\(\int C_-^{3/2}\gg\sqrt{|A|}\), by bounding the minimum cubed by
+\(g(x)g(y)\|g\|_\infty\) and by \((g(x)g(y))^{3/2}\), respectively.
+The order in Theorem~\ref{thm:tail} is sharp. For unit weights on
+\(\{1,\ldots,n\}\), the geometric sum gives
+\(|C(x)|\le\min(n,1/(2\,\mathrm{dist}(x,\Z)))\), so
+\(\mathcal L(C_-)\le n\). This example has depth of order \(n\),
+as one sees at \(x=3/(2(2n+1))\).
+
+We can also keep the amplitudes fixed and allow each frequency
+to have its own phase.
+
+\begin{theorem}\label{thm:phases}
+Let \(A\subset\Z_{>0}\) be finite and nonempty, with arbitrary
+\(\theta_a\in\R\). Put
+\[
+ C_\theta(x)=\sum_{a\in A}\cos(2\pi ax+\theta_a),\qquad
+ D_\theta=\min\{\max_{\T}C_\theta,-\min_{\T}C_\theta\}.
+\]
+Then
+\[
+ |A|<32000\,D_\theta^2\min\{M(A),D_\theta^2\}.
+\]
+In particular \(D_\theta>|A|^{1/4}/14\).
+\end{theorem}
+
+For arbitrary gaps and phases, Konyagin~\cite[Corollary~3]{konyagin}
+gives \(D_\theta\gg\log(2|A|)\). For \(A=\{1,\ldots,n\}\),
+Erd\'elyi~\cite[Theorem~2.1 and Corollary~2.2]{erdelyi} states
+\(D_\theta\ge n^{1/3}/60\). In this case a direct autocorrelation
+argument gives the sharp order \(\sqrt n\) for the least possible
+\(D_\theta\), as we show in Section~\ref{sec:phases}.
+
+In general autocorrelation gives \(D_\theta^2\ge M(A)/2\).
+Combined with Theorem~\ref{thm:phases}, this gives
+\(D_\theta\gg_L |A|^{1/3}\) if \(M(A)\le L|A|^{1/3}\) or
+\(M(A)\ge |A|^{2/3}/L\), for \(L>0\).
+Proposition~\ref{prop:perturb} also allows the amplitudes to vary
+under a moment condition.
+
+\paragraph{Earlier bounds.}
+Jin, Milojevi\'c, Tomon and Zhang~\cite[Theorem~1.1]{jmtz} obtained
+\(\lambda(n)\ge n^{1/10-o(1)}\) by spectral graph theory.
+Yip~\cite[Theorem~1.24]{yip} refined this approach to give
+\(\lambda(n)\gg n^{1/6.43}\).
+Bedert~\cite[Theorem~1.1]{bedert} proved \(n^{1/5-o(1)}\) by a
+different method. Shankar~\cite[Theorem~1.1]{shankar5} removed the
+loss at \(1/5\) and subsequently obtained
+\(\lambda(n)\gg(n/\log(2n))^{1/4}\)~\cite[Theorem~1.1]{shankar4}.
+Correia~\cite[Theorem~1]{correia} gives
 \(\lambda(n)\ge (2n)^{1/4}/2048\).
-Theorem~\ref{thm:main} improves the exponent in each of these estimates.
 
-\pagebreak[3]
-\noindent In the other direction, Bu, Khan, Yi, Barreto, Jha, Chandupatla and
-Nagpal~\cite{bu} constructed sets giving
+Independently and contemporaneously, Zeng~\cite[Theorem~1.9]{zeng}
+obtained \(|A|\ll M(A)\|F_A\|_1^2\), hence also the cube-root bound.
+The proof uses two successive conjugations and an analytic multiplier.
+Zeng's Proposition~6.2 allows weights in \([0,1]\) with sufficiently
+small average loss and estimates a truncated negative part.
+For the interval of weights in Theorem~\ref{thm:tail} there is no
+restriction on the number of distinct coefficients. This includes
+Ruzsa's interval \([0.99,1.01]\) recorded in~\cite[p.~2]{bedert}.
+
+In the other direction, Bu, Khan, Yi, Barreto, Jha, Chandupatla and
+Nagpal~\cite[Theorem~1.3]{bu} give
+\(\lambda(n)\le\tfrac12\sqrt n+O(n^{1/4}\sqrt{\log n})\).
+Chowla~\cite[p.~130, (14)]{chowla} conjectured a lower bound of
+order \(\sqrt n\). The prime-square construction reported by
+Zhang~\cite{zhang} gives arbitrarily large \(A\) with
+\(M(A)<\varepsilon\sqrt{|A|}\) for each \(\varepsilon>0\).
+Correia~\cite[Theorem~2]{correia} gives a logarithmic saving over
+\(\sqrt n\) for all sufficiently large \(n\). The exponents in the upper and lower
+bounds still differ.
+
+\paragraph{Two ways to test a triple.}
+Put \(S=A\cup(-A)\) and \(F=2F_A\). Convolution by \(F\) is the
+orthogonal projection onto \(S\). Adding \(m\) gives a nonnegative
+density \(f\) with \(f*f=f+m^2-m\). The product of three copies of a
+nonnegative even density on \(x+y+z=0\) gives a symmetric measure.
+The corresponding conditional distributions occur in the reversible
+kernel of Shankar~\cite[Section~2]{shankar4} and in~\cite{correia}.
+Testing the square of the sum of an odd function at the three points gives an upper
+bound on a convolution form.
+
+Our first test uses exponential smoothing. If \(u\) and \(v\) are the
+first and second smoothings of \(f\) at scale \(t\), then
+\(u*u=v+m^2-m\). The key point is that \(v-u\) is at once a second
+space derivative of \(v\) and a scale derivative of \(u\). The first
+identity controls the cost of replacing \(v\) by \(u\) in the triple
+test. The second bounds the energy at low heights. Together they
+give Theorem~\ref{thm:main} in Section~\ref{sec:depth}. For
+Theorem~\ref{thm:tail} we use the positive part in place of the
+constant shift. A comparison of adjacent scales localizes the height
+estimate. The smoothing and reverse maximal arguments in this
+expansion were motivated by Xiyu Hu's work on the problem.
+For Theorem~\ref{thm:phases} we put the autocorrelation on one
+edge of the triangle. This restores the projection identity on
+that edge and lets us use the original phases on the other two.
+
+The second test, in Appendix~\ref{sec:triples}, uses all dyadic sine
+bands at once. Its main analytic ingredient is independent of cosine
+sums. A function supported on a measurable set is controlled by its
+mean and its odd bands observed on the same set, uniformly in the
+set. Appendix~\ref{sec:scalar} gives a scalar comparison.
+
+\section{A triple inequality and two resolvents}\label{sec:res}
+
+Write \(e_k(x)=e^{2\pi ikx}\), \(\widehat h(k)=\int h\,\overline{e_k}\)
+and \(h*v(x)=\int h(x-y)v(y)\,dy\). All pairings below are real.
+
+\begin{lemma}\label{lem:square}
+If \(u\) is bounded, even and nonnegative, \(q\) is real, bounded and odd,
+and \(\psi=uq\), then
+\begin{equation}\label{eq:square}
+ 2\langle\psi,u*\psi\rangle\le\int u(u*u)q^2.
+\end{equation}
+If \(K\) is even and \(K\in L^1\) has nonnegative Fourier coefficients, then
+for any real \(b,\psi\in L^2\),
+\begin{equation}\label{eq:dual}
+ 2\langle\psi,K*b\rangle
+ \le 2\langle\psi,K*\psi\rangle+\tfrac12\langle b,K*b\rangle .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Integrate \((q(x)+q(y)+q(z))^2\) against
+\(u(x)u(y)u(z)\,dx\,dy\) with \(z=-x-y\).
+Haar invariance makes the three diagonal terms equal. Each mixed
+product integrates to \(-\langle\psi,u*\psi\rangle\) by reflecting
+\(y\). This gives~\eqref{eq:square}. Apply positivity to \(\psi-b/2\)
+for~\eqref{eq:dual}.
+\end{proof}
+
+For \(t>0\) let \(D=t\partial_x\) and let \(R_t=(1-D^2)^{-1}\),
+with multiplier \((1+4\pi^2 k^2t^2)^{-1}\). We use the notation
 \[
- \lambda(n)\le \tfrac12\sqrt n+O\bigl(n^{1/4}\sqrt{\log n}\bigr).
+ u=R_t f,\qquad v=R_t^2 f,\qquad B=Dv,\qquad
+ \mathcal I(H)=\int_0^\infty\int_{\T}H(t,x)\,dx\,\frac{dt}{t}.
 \]
-Chowla~\cite[p.~130]{chowla} conjectured a matching order of growth.
-The prime-square construction reported by Zhang~\cite{zhang} gives,
-for each \(\varepsilon>0\), arbitrarily large sets \(A\) with
-\(M(A)<\varepsilon\sqrt{|A|}\), ruling out a uniform square-root
-lower bound. Correia~\cite[Theorem~2]{correia} gives a logarithmic
-saving over \(\sqrt n\) for all sufficiently large \(n\).
-The optimal order of \(\lambda(n)\) remains open.
+For continuous \(f\ge0\), \(f\not\equiv0\), both \(u,v\) are strictly
+positive. The kernels of \(R_t\) and \(R_t^2\) are the periodizations of
+\[
+ \frac{e^{-|x|/t}}{2t},\qquad
+ \frac{(1+|x|/t)e^{-|x|/t}}{4t},
+\]
+as follows by Fourier transformation or direct convolution.
+Differentiating the second kernel and using the multipliers gives
+\begin{equation}\label{eq:res}
+ |B|+u/2\le v,\qquad DB=v-u,\qquad t\partial_t u=2(v-u).
+\end{equation}
+These identities hold for continuous data by the resolvent equation
+and convolution. Parseval gives, for any real \(h\in L^2\),
+\begin{equation}
+ \mathcal I((DR_t^2 h)^2)=\tfrac16\operatorname{Var}(h),\qquad
+ \mathcal I((DR_t h)(DR_t^2 h))=\tfrac14\operatorname{Var}(h),
+ \label{eq:energies}
+\end{equation}
+where \(\operatorname{Var}(h)=\|h-\int h\|_2^2\). Indeed each nonzero
+mode contributes the factor
+\(\int_0^\infty r(1+r^2)^{-j}\,dr=1/(2j-2)\) for \(j=4,3\),
+respectively. The same calculation with \(j=2\) gives square
+integrability of \(DR_t h\).
 
-\paragraph{Idea of the proof.}
-The function \(f=2(M(A)+F_A)\) has two useful properties. It is
-nonnegative, and convolution by \(f\) fixes every sine sum with
-frequencies in \(A\). We adjoin an odd vector \(b\) to \(f\) and compare
-the convolution form on \((f,b)\) with the same form on its length.
-Reflection converts the difference into a bound on pairwise sums of
-directions on a common triple. Three vectors whose pairwise sums are all
-small must themselves be small. This gives an upper bound for the energy
-that \(f\) and \(b\) share.
+\begin{lemma}[Height distribution]\label{lem:height}
+For continuous nonzero \(f\ge0\) of mean \(m\), write
+\(\ell=\int(f-m)_+\). For every nonnegative continuous function \(w\)
+with compact support in \([0,\infty)\),
+\begin{equation}\label{eq:height}
+ 2\mathcal I(w(v)B^2)
+ \le\int_0^\infty w(s)\left(\int(f-s)_+-(m-s)_+\right)\,ds
+ \le\ell\int_0^\infty w(s)\,ds .
+\end{equation}
+\end{lemma}
 
-For the reverse bound we split \(f\) into dyadic bands and rotate cosines
-to sines within each band. We show that a function supported on a set
-\(E\) can be controlled by its mean and the resulting bands observed on
-\(E\) itself, however small \(E\) is. The proof compares Haar and Fourier
-scales. This comparison, followed by a weak type estimate, avoids a
-factor counting the bands. Appendix~\ref{sec:scalar} uses the same
-triple inequality with a single conjugate function and shows where
-logarithms enter that argument.
+\begin{proof}
+Take \(\Phi(x)=\int_0^x(x-s)w(s)\,ds\). At each scale,
+\[
+ -\tfrac12 t\frac{d}{dt}\int\Phi(u)
+ =\int (u-v)\Phi'(u)
+ \ge\int (u-v)\Phi'(v)
+ =\int B^2\Phi''(v).
+\]
+The inequality is monotonicity of \(\Phi'\), and the last equality
+is integration by parts using~\eqref{eq:res}. As \(t\) runs from zero
+to infinity, \(u\) tends uniformly to \(f\) and to \(m\) at the two
+ends, by approximation by trigonometric polynomials and contractivity.
+Integrate and use \((f-s)_+\le(f-m)_++(m-s)_+\).
+\end{proof}
 
-\section{A convolution inequality on triples}\label{sec:triples}
+\begin{lemma}[Comparison of the two smoothings]\label{lem:ratio}
+At any fixed scale, for every nonnegative nondecreasing \(C^1\)
+function \(w\) on the positive half-line,
+\begin{equation}\label{eq:ratio}
+ \int w(v)B^2 (B/v)^2\le\tfrac13\int w(v)B^2 .
+\end{equation}
+Consequently, if \(h\ge0\) and \(p=v/(v+h)\), then
+\begin{equation}\label{eq:compres}
+ \int \frac{uB^2}{v+h}
+ \ge\int (p-p^2/9)B^2 .
+\end{equation}
+\end{lemma}
 
-Write \(\T=\R/\Z\) with probability Haar measure \(dx\), and let
-\(e_k(x)=e^{2\pi ikx}\). We use
-\(\widehat h(k)=\int h\,\overline{e_k}\) and
-\((h*v)(x)=\int h(x-y)v(y)\,dy\). Periodicity allows us to take
-the minimum on \(\T\). Put
+\begin{proof}
+The ratio \(s=|B|/v\) lies in \([0,1]\), and
+\(DB/v=1-u/v\ge2s-1\). Integrate the derivative \(D\) of
+\(w(v)B|B|s^k/(k+2)\) for \(k=1,2,3,4\).
+The term from \(w'\) is nonnegative. The other terms give
+\[
+ \int w(v)B^2 s^{k-1}
+ \left(2s-1-\frac{k}{k+2}s^2\right)\le0 .
+\]
+The differentiated functions are \(C^1\) also at zeros of \(B\).
+To eliminate the linear term and dominate \(3s^2-1\), add these
+four inequalities with weights \(1,2,2/3,1/4\). The resulting
+polynomial is
+\[
+ 3s^2-1+s^3(1/12+s/10-s^2/6)\ge3s^2-1
+\]
+by concavity of the parenthesis and its endpoint values.
+This proves~\eqref{eq:ratio}. Finally \(u=v-DB\), so integration
+by parts gives
+\[
+ \int\frac{uB^2}{v+h}=\int pB^2-\frac13\int\frac{B^4}{(v+h)^2}.
+\]
+Apply~\eqref{eq:ratio} with \(w(v)=p^2\).
+\end{proof}
+
+\section{An explicit bound for the minimum}\label{sec:depth}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Set \(F=2F_A\), \(N=2|A|\), \(f=m+F\) and \(h=m^2-m\).
+Then \(\int(f-m)_+=\ell\). Since \(f\) is positive near zero, for
+\(a\in A\) we have \(1=\int f(x)\cos(2\pi ax)\,dx<m\), so \(h>0\).
+In the notation of Section~\ref{sec:res},
+\[
+ u*u=v+h,\qquad b=Du,\qquad u*b=B.
+\]
+These identities follow by squaring the Fourier coefficients of \(u\).
+With \(q=B/(v+h)\) and \(\psi=uq\), the right side of~\eqref{eq:square}
+is exactly \(\langle\psi,B\rangle\). Since \(\widehat u\ge0\),
+combining~\eqref{eq:square} and~\eqref{eq:dual} with \(K=u\) gives
+\[
+ \mathcal I\left(\frac{uB^2}{v+h}\right)
+ \le\tfrac12\mathcal I(bB)=N/8=\tfrac34\mathcal I(B^2).
+\]
+The lower estimate~\eqref{eq:compres} at \(h=0\) gives the factor \(8/9\).
+Thus the constant \(h\) must account for a definite fraction of
+the energy. With \(z=h/(v+h)\) the comparison reads
+\begin{equation}\label{eq:gap}
+ 5\mathcal I(B^2)\le\mathcal I((28z+4z^2)B^2).
+\end{equation}
+
+The measure that assigns to a height interval \(J\) the mass
+\(\mathcal I(\ind_{\{v\in J\}} B^2)\) has total mass \(N/6\)
+and density at most \(\ell/2\) by Lemma~\ref{lem:height}.
+A decreasing weight has largest integral when this mass fills
+\([0,N/(3\ell)]\) at density \(\ell/2\), as one sees by subtracting
+the weight at the right endpoint. Hence with \(r=N/(3h\ell)\),
+\begin{equation}\label{eq:r}
+ 5r\le 28\log(1+r)+4r/(1+r).
+\end{equation}
+The right side divided by \(r\) decreases and is less than \(5\) at
+\(r=17\). Indeed \(\log 18<29/10\) by summing the exponential series
+through degree eight. Thus \(N<51h\ell\). Since \(\ell\le m\)
+and \(m=2M(A)\), this gives \(|A|<204 M(A)^3\).
+\end{proof}
+
+
+\section{The distribution of negative values}\label{sec:dist}
+
+We now let the positive part play the role of the shifted sum.
+Two errors appear. The negative part produces a convolution that
+can be large on a small set. Nonconstant coefficients introduce a
+second error measured in \(L^2\). We first treat these separately.
+In both estimates \(u=R_t f,\ v=R_t^2 f,\ B=Dv\) for continuous
+nonzero \(f\ge0\).
+
+\subsection{Low heights relative to another function}
+
+\begin{lemma}\label{lem:local}
+For continuous \(w\ge0\) define
+\[
+ \mathcal B(f,w)=\mathcal I\bigl(B^2\ind_{\{v\le R_t^2 w\}}\bigr).
+\]
+Then \(\mathcal B(f,w)\ll\|f\|_2\|w\|_2\). More precisely, if
+\(f=F+g\) with \(g\ge0\) continuous, \(F,g\) even and
+\(\sup_k|\widehat F(k)|\le M\), then
+\begin{equation}\label{eq:local}
+ \mathcal B(f,g*g)\ll M\|g\|_2^2+\mathcal L(g).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We compare adjacent scales \(t\) and \(2t\). The transition operator
+\[
+ P_t=\tfrac14 I+\tfrac34 R_{2t}
+ \quad\text{satisfies}\quad P_t R_t=R_{2t}.
+\]
+It is a symmetric probability kernel and dominates \((3/8)R_t\)
+by the exponential formulas. For \(a>0\) put
+\(\Phi_a(x)=\int_0^a(x-s)_+\,ds\) on \(x\ge0\).
+At points with \(v\le a\) we have
+\begin{equation}\label{eq:jensen}
+ P_t\Phi_a(u)-\Phi_a(P_tu)
+ \ge\tfrac38\bigl(R_t\Phi_a(u)-\Phi_a(v)\bigr)
+ \ge\tfrac{3}{64} B^2.
+\end{equation}
+The first inequality is Jensen's inequality for the mixture.
+For the second, subtract the tangent at \(v\). On \([0,v]\) the
+remainder is \((v-u)^2/2\), and elsewhere it is nonnegative.
+The derivative kernel has integral zero and is bounded in modulus
+by the kernel of \(R_t\). Thus
+\(|B|\le R_t(|u-v(x)|)(x)=2R_t((v(x)-u)_+)(x)\).
+Cauchy--Schwarz gives the claim.
+
+Fix a finite string \(t_i=2^i t_0\), \(0\le i\le l\).
+Start \(X_0\) uniformly on \(\T\) and move from \(X_i\) to \(X_{i+1}\)
+by \(P_{t_i}\). All \(X_i\) are uniform. For any continuous \(h\),
+\[
+ Z_i(h)=R_{t_i}h(X_i),\qquad
+ \mathbb E[Z_i(h)\mid X_{i+1},\ldots,X_l]=Z_{i+1}(h).
+\]
+This follows by symmetry and the transition identity. Write
+\[
+ \mathcal M h(x)=\mathbb E\left[\max_{0\le i\le l}|Z_i(h)|\mid X_0=x\right].
+\]
+The operator is sublinear, commutes with translations and satisfies
+\(\|\mathcal M h\|_p\le p\|h\|_p/(p-1)\) for \(1<p<\infty\).
+Indeed, reading the chain backwards, the first crossing of height
+\(s\) by \(|Z_i(h)|\) gives
+\(s\,\mathbb P(Z^*>s)\le\mathbb E[|Z_0(h)|\ind_{\{Z^*>s\}}]\)
+for \(Z^*=\max_i|Z_i(h)|\). Integration against
+\(p s^{p-2}\,ds\), H\"older and conditional Jensen prove the bound.
+
+By the kernel formulas \(R_t^2 w\le2R_{2t}w\), since
+\((1+r)e^{-r/2}\le2\) for \(r\ge0\). Take
+\(a_i=2\max_{i<j\le l}Z_j(w)\) in~\eqref{eq:jensen} at \(X_{i+1}\).
+The threshold is known when conditioning on \(X_{i+1},\ldots,X_l\).
+In particular \(a_i\ge R_{t_i}^2 w(X_{i+1})\). The case \(w=0\)
+is immediate. With \(J_i=\{x:v(t_i,x)\le R_{t_i}^2w(x)\}\), we get
+\begin{align*}
+ \sum_{i<l}\int_{J_i} B(t_i,x)^2\,dx
+ &\le \tfrac{64}{3}\sum_{i<l}\mathbb E
+ \bigl[\Phi_{a_i}(Z_i(f))-\Phi_{a_i}(Z_{i+1}(f))\bigr]\\
+ &\le \tfrac{128}{3}\int R_{t_0} f\,\mathcal M w .
+\end{align*}
+Indeed \(a_i\) decreases with \(i\), and
+\(0\le\Phi_a(x)\le ax\) increases with \(a\).
+The last integral is at most \(2\|f\|_2\|w\|_2\).
+Multiplying \(w\) by a positive constant multiplies this upper
+bound and each threshold by the same factor.
+
+For \(w=g*g\), use the same chain of translation increments at
+every starting point. Pulling the maximum inside the convolution
+gives \(\mathcal M(g*g)\le g*\mathcal M g\). Hence
+\[
+ \int R_{t_0} f\,\mathcal M(g*g)
+ \le\int R_{t_0}(F*g)\,\mathcal M g
+       +\int R_{t_0}(g*g)\,\mathcal M g .
+\]
+The first term is at most \(2M\|g\|_2^2\) by Parseval.
+For the second, split \(g=\sum_{j\ge0}g_j\) in decreasing order of
+size, with the \(j\)-th part occupying ranks
+\((p_j,2p_j]\), \(p_j=2^{-j-1}\), breaking ties measurably.
+If \(g^*\) denotes the decreasing rearrangement, put
+\(b_j=p_j^{2/3}g^*(p_j)\). Then
+\[
+ \sum_j b_j^3\ll\int_0^1 s\,g^*(s)^3\,ds
+ =\tfrac32\mathcal L(g)
+\]
+by integrating on \((p_j/2,p_j)\) and then using layer cake.
+For each triple \(i,j,k\), Young's and H\"older's inequalities give
+\[
+ \int R_{t_0}(g_i*g_j)\,\mathcal M g_k
+ \ll b_i b_j b_k\,2^{-(\max(i,j,k)-\min(i,j,k))/6}.
+\]
+Indeed assign reciprocal exponents \(5/6,2/3,1/2\) to the three
+indices in decreasing order, using the maximal estimate on the
+third input wherever it falls. The reciprocal exponents sum to two.
+For fixed gaps between ordered indices the sum of the products
+is at most \(\sum_j b_j^3\) by H\"older, and the gap weights are
+summable. This proves the asserted bound uniformly in the string.
+The maximal estimate extends to the bounded measurable parts by
+the same conditional argument.
+
+Finally use the scales \(2^i r\), \(-L\le i\le L\), integrate in
+\(1\le r<2\) against \(dr/r\), and let \(L\) increase. Monotone
+convergence on the left gives both conclusions.
+\end{proof}
+
+\subsection{A coefficient error}
+
+\begin{lemma}\label{lem:mixed}
+For continuous \(w\ge0\), \(Y=R_t^2 w\), we have
+\begin{equation}\label{eq:mixed}
+ \mathcal I\left(uY\frac{B^2}{v^2}\right)
+ \le\left(\sqrt2+\frac1{18}\right)
+       \sqrt{\operatorname{Var}(f)}\,\|w\|_2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Assume \(w\not\equiv0\). The proof of Lemma~\ref{lem:height}
+applies to two coordinates and any convex \(C^2\) function
+\(\Phi\) on the positive quadrant continuous on its closure.
+Writing \(U=R_t w\) and \(P=(B,DY)\), it gives
+\[
+ 2\mathcal I\bigl(P^{\mathsf T}\nabla^2\Phi(v,Y)P\bigr)
+ \le \int\Phi(f,w)-\Phi\left(\int f,\int w\right).
+\]
+Indeed one replaces \(\nabla\Phi(u,U)\) by \(\nabla\Phi(v,Y)\)
+in its pairing with \((u-v,U-Y)\) by monotonicity, then integrates
+by parts.
+
+Take \(\Phi(x,y)=(\sqrt y-\sqrt x)_+^4\), which lies between zero
+and \(y^2\). We claim that
+\[
+ (\xi,\eta)\nabla^2\Phi(x,y)(\xi,\eta)^{\mathsf T}
+ \ge (y/x-6)_+\xi^2.
+\]
+For \(s=\sqrt{x/y}<1\) the Hessian is
+\[
+ (1-s)^2\begin{pmatrix}
+ (1+2s)/s^3&-3/s\\
+ -3/s&2+s
+ \end{pmatrix}.
+\]
+Minimizing in \(\eta\) leaves \(2(1-s)^4/(s^3(2+s))\)
+times \(\xi^2\). This is at least \((s^{-2}-6)_+\), since
+\[
+ 2(1-s)^4-3s+18s^3
+ =2-11s+12s^2+10s^3+2s^4
+ \ge 34/27-(23/3)s+12s^2>0
+\]
+by the tangent to \(10s^3\) at \(1/3\). For \(s\ge1\) the Hessian
+vanishes. This also proves convexity.
+Consequently
+\[
+ \mathcal I(YB^2/v)\le 6\mathcal I(B^2)+\tfrac12\|w\|_2^2 .
+\]
+Replacing \(w\) by a positive multiple and minimizing after division
+gives \(\sqrt{2\operatorname{Var}(f)}\,\|w\|_2\).
+To insert \(u/v\), use \(u=v-DB\) and integrate by parts at fixed \(t\) to get
+\[
+ \int uY B^2/v^2
+ =\int YB^2/v+\tfrac13\int (DY)B^3/v^2
+     -\tfrac23\int YB^4/v^3 .
+\]
+Since \(|B|\le v\), the middle term costs at most
+\(\sqrt{\operatorname{Var}(f)}\,\|w\|_2/18\) after integration in
+scale, by~\eqref{eq:energies}.
+\end{proof}
+
+\subsection{Proof of the tail bound}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tail}]
+Put \(\mu=\sum d_a^2/\sum d_a\), \(c_a=d_a/\mu\), and extend
+\(c_a\) evenly to \(S=A\cup(-A)\). Set
+\[
+ F=2C/\mu,\qquad N=\sum_{a\in S}c_a^2=\sum_{a\in S}c_a,\qquad
+ E=F*F-F .
+\]
+In particular \(|F|\le N\). The hypotheses~\eqref{eq:mom} give
+\(\max c_a\le M\) and \(\|E\|_2\le\sqrt N/64\).
+For weights in the stated interval, \(N\asymp|A|\) and
+\begin{equation}\label{eq:spread}
+ \max c_a\le33/32,\qquad \|E\|_2\le\sqrt N/64 .
+\end{equation}
+Indeed, under the probability weights \(d_a/\sum d_a\) on \(A\),
+the mean of \(d_a\) is \(\mu\). With \(\varepsilon=1/65\), its
+variance is at most \(\varepsilon^2-(\mu-1)^2\), hence at most
+\(\mu^2\varepsilon^2/(1-\varepsilon^2)\) by completing a square.
+Thus \(\sum_S c_a^2(c_a-1)^2/N\) is bounded by
+\((\max c_a)\varepsilon^2/(1-\varepsilon^2)\le1/64^2\).
+
+Write \(f=F_+\), \(g=F_-\), \(K=R_t F\), \(G=R_t g\), so
+\(u=K+G\). For real bounded odd \(q\) and \(\psi=uq\),
+\[
+ 2\langle\psi,K*\psi\rangle\le \int u(u*u+2G*u)q^2
+\]
+by~\eqref{eq:square} and \(2|q(x)q(y)|\le q(x)^2+q(y)^2\)
+applied to the nonnegative kernel \(G\).
+On expanding the diagonal we obtain
+\[
+ u*u+2G*u=v+R_t^2(E+4F*g+3g*g-g)\le v+Y+R_t^2 w ,
+\]
+where \(Y=R_t^2|E|\) and \(w=4|F*g|+3g*g\).
+
+Fix \(L=1024\). At each scale keep
+\(H=\{v>L R_t^2 w\}\), and take \(q=\ind_H B/v\).
+This is odd, and \(|\psi|\le2|B|\) by~\eqref{eq:res}.
+Define \(X=\mathcal I(\ind_H uB^2/v)\).
+In~\eqref{eq:dual} choose \(b=DR_t\sum_{a\in S}e_a\).
+The coefficients of \(K\) are nonnegative, and
+\[
+ K*b=B-DR_t^2g,\qquad \mathcal I(b(K*b))=N/4
+\]
+by the same mode calculation as in~\eqref{eq:energies}.
+The diagonal bound and Lemma~\ref{lem:mixed} therefore give
+\begin{equation}\label{eq:tailupper}
+ (1-L^{-1})X
+ \le N/8+(\sqrt2+1/18)N/64+O(\sqrt N\|g\|_2).
+\end{equation}
+Here the last term bounds \(2|\mathcal I(\psi\,DR_t^2g)|\)
+by Cauchy--Schwarz.
+
+In the other direction,~\eqref{eq:compres} at \(h=0\) gives
+\[
+ X\ge \tfrac{4}{27}\operatorname{Var}(f)-2\mathcal B(f,Lw).
+\]
+Since \(\int f=\int g\), we have
+\(\operatorname{Var}(f)\ge N-2\|g\|_2^2\).
+On \(H^c\), either \(v\le 8L R_t^2|F*g|\) or
+\(v\le6L R_t^2(g*g)\). Lemma~\ref{lem:local}, with the threshold
+rescaled by a fixed factor in its proof, and
+\(\|F*g\|_2\le M\|g\|_2\) give
+\[
+ \mathcal B(f,Lw)\ll_{L,M} \sqrt N\|g\|_2+\mathcal L(g).
+\]
+The coefficient left after absorption is positive since
+\[
+ (1-L^{-1})\frac4{27}-\frac18-\frac{\sqrt2+1/18}{64}
+ =\frac{17-12\sqrt2}{768}>0 .
+\]
+Thus~\eqref{eq:tailupper} implies
+\(N\ll_M\sqrt N\|g\|_2+\mathcal L(g)\).
+Finally \(g\le N\), so layer cake and Cauchy--Schwarz give
+\[
+ \|g\|_2^2=2\int_0^N s|\{g>s\}|\,ds
+ \le2\sqrt{N\mathcal L(g)} .
+\]
+Dividing by \(N\) forces \(\mathcal L(g)/N\gg_M1\).
+Rescaling by \(\mu/2\) proves the theorem since
+\(\mu^3 N=2\mu\sum_A d_a^2\).
+\end{proof}
+
+
+\section{Independent phases}\label{sec:phases}
+
+The projection identity can fail when a phase is attached to each
+frequency. It returns in the autocorrelation. We use it on just
+one edge of a triangle.
+
+\begin{proof}[Proof of Theorem~\ref{thm:phases}]
+Let \(F=2C_\theta\), \(P=2F_A\), \(N=2|A|\), \(m=-\min F\)
+and \(K=-\min P\). For \(\widetilde f(x)=f(-x)\) we have
+\[
+ f=m+F\ge0,\qquad f*\widetilde f=m^2+P,\qquad 1<K\le m^2.
+\]
+The identity follows from \(|\widehat F(s)|=1\) on \(S\).
+The lower bound on \(K\) was proved in Section~\ref{sec:depth}, and
+the upper bound follows by nonnegativity of the autocorrelation.
+Write \(\ell_F=\int F_+\le m\), \(\ell_P=\int P_+\le K\).
+For any \(K\le k\le m^2\) set
+\[
+ H=k+P,\qquad c=m(k-1),\qquad h=m^2-k.
+\]
+We will prove
+\begin{equation}\label{eq:phasejoint}
+ N<4000(c\ell_F+h\ell_P).
+\end{equation}
+
+\paragraph{The energy at low heights.}
+For any continuous nonzero density \(f_0\ge0\) put \(u_0=R_t f_0\),
+\(b_0=Du_0\), \(B_0=DR_t^2 f_0\), \(\ell_0=\int(f_0-\int f_0)_+\).
+We need the following variant of Lemma~\ref{lem:height}.
+\begin{equation}\label{eq:single}
+ \mathcal I\bigl(b_0^2\ind_{\{u_0\le s\}}\bigr)\le\pi^2\ell_0 s
+ \qquad(s>0).
+\end{equation}
+Differentiating \(a^2R_{at}\) in \(a\) gives \(2a R_{at}^2\),
+so \(b_0(t)=2\int_0^1 B_0(at)\,da\), with the derivative in
+\(B_0(at)\) scaled by \(at\). The lower endpoint contributes zero
+since \(\|a^2D R_{at}f_0\|_\infty\le a\|f_0\|_\infty\).
+For \(0<a<1\) the kernels give
+\[
+ R_{at}^2 f_0\le\frac{R_t f_0}{2a(1-a)}
+\]
+since \((1+r)e^{-(1-a)r}\le1/(1-a)\) for \(r\ge0\).
+By Minkowski's inequality, invariance of \(dt/t\) under dilation
+and Lemma~\ref{lem:height}, the square root of the left side of
+\eqref{eq:single} is at most
+\[
+ 2\int_0^1\left(\frac{\ell_0s}{4a(1-a)}\right)^{1/2}\,da
+ =\pi\sqrt{\ell_0s}.
+\]
+
+\paragraph{The two tests.}
+Now set
+\[
+ u=R_t f,\quad b=Du,\qquad w=R_t H,\quad d=Dw,\quad
+ V=R_t^2 H,\quad e=DV .
+\]
+Autocorrelation and the spectrum give
+\[
+ H*u=u+c,\qquad u*\widetilde u=V+h,\qquad
+ \widetilde u*b=e,\qquad H*b=b .
+\]
+Put
+\[
+ q=\frac{b}{u+c},\quad \psi=uq,\qquad
+ r=\frac{d}{w+h},\quad \chi=Hr,\qquad T=u*\chi .
+\]
+Only \(r\) needs to be odd. For real \(\lambda\), integrate
+\((q(x)-q(y)-\lambda r(x-y))^2\) against
+\(u(x)u(y)H(x-y)\,dx\,dy\). The result is
+\[
+ 0\le 2\langle b,\psi\rangle-2\langle\psi,H*\psi\rangle
+       -4\lambda\langle\psi,T\rangle
+       +\lambda^2\int H(V+h)r^2 .
+\]
+Let \(A_0\) be the scale integral of the constant coefficient of
+this quadratic divided by two. Put
+\[
+ L_x=\mathcal I\left(\frac{c b^2}{u+c}\right),\qquad
+ L_z=\mathcal I\left(\frac{h d^2}{w+h}\right),\qquad
+ Z=\mathcal I(H(V+h)r^2).
+\]
+Since convolution by \(H\) is positive semidefinite and fixes \(b\),
+completing the square gives
+\begin{equation}\label{eq:reserve}
+ A_0+Y=L_x,\qquad Y=\mathcal I\bigl((b-\psi)(H*(b-\psi))\bigr).
+\end{equation}
+Indeed \(A_0=\mathcal I(b\psi-\psi(H*\psi))\) and
+\(L_x=\mathcal I(b^2-b\psi)\). Both summands in~\eqref{eq:reserve}
+are nonnegative. The discriminant after integration in scale gives
+\[
+ |\mathcal I(\psi T)|\le\sqrt{A_0 Z/2}.
+\]
+Keeping \(Y\) lets us replace \(\psi\) by \(b\) without estimating
+the largest Fourier coefficient. In fact \(T=f*(R_t\chi)\) with
+\(R_t\chi\) odd. Away from zero frequency \(\widehat H=|\widehat f|^2\).
+Hence Parseval on the mean-zero subspace gives
+\[
+ |\mathcal I((b-\psi)T)|\le\sqrt{Y\,\mathcal I((R_t\chi)^2)}.
+\]
+Since \(\widetilde u*b=e\), Cauchy--Schwarz yields
+\begin{equation}\label{eq:discr}
+ \mathcal I(\chi e)=\mathcal I(bT)
+ \le\sqrt{(A_0+Y)\bigl(Z/2+\mathcal I((R_t\chi)^2)\bigr)} .
+\end{equation}
+One may first integrate over compact scale intervals. The estimates
+below justify passage to all scales.
+
+\paragraph{The gain from the third edge.}
+We have \(|d|\le w\) by the first kernel, and
+\(|e|+w/2\le V\) by~\eqref{eq:res}. The mode integrals give
+\[
+ \begin{gathered}
+ \mathcal I(b^2)=\mathcal I(d^2)=N/2,\qquad \mathcal I(e^2)=N/6,\\
+ \mathcal I(de)=N/4,\qquad \mathcal I((V-w)^2)=N/12,
+ \end{gathered}
+\]
+the last factor being \(\int_0^\infty r^3(1+r^2)^{-4}\,dr\).
+Put \(W=w+h\). Substituting \(H=w-Dd\) and integrating by parts gives
+\begin{align*}
+ \int H(V+h)r^2
+ &=\int\frac{w(V+h)d^2}{W^2}
+   +\frac13\int\frac{ed^3}{W^2}
+   -\frac23\int\frac{(V+h)d^4}{W^3}\\
+ &\le\int d^2+\int |V-w||d|+\tfrac1{24}\int |ed|.
+\end{align*}
+Indeed the last two terms in the first line are bounded together by
+\(\int e^2d^2/(24(V+h)W)\) by completing the square.
+Thus \(Z\le(1/2+1/\sqrt{24}+1/(24\sqrt{12}))N<3N/4\).
+Also
+\[
+ \chi=d\left(\frac wW-\frac{d^2}{2W^2}\right)-\tfrac12 D(d^2/W).
+\]
+The map \((g_1,g_2)\mapsto R_t(g_1+Dg_2)\) is a contraction from
+\(L^2\oplus L^2\) to \(L^2\), since each multiplier row has squared
+length \(1/(1+4\pi^2k^2t^2)\). With \(s=|d|/W\le w/W\le1\),
+\[
+ \|R_t\chi\|_2^2\le\int d^2\bigl((1-s^2/2)^2+s^2/4\bigr)
+ \le\int d^2 .
+\]
+Consequently~\eqref{eq:discr} gives
+\(\mathcal I(\chi e)\le\sqrt{7N(A_0+Y)/8}\).
+Here \(|\chi|\le H\), and \(e\) is a finite sum of modes of order
+\(O(t)\) at zero and \(O(t^{-3})\) at infinity, so \(\chi e\) is
+integrable. Conversely, using \(De=V-w\),
+\[
+ \int\chi e=\int de-\int\frac{hde}{W}
+   +\frac12\int\frac{d^2}{W}\left(V-w-\frac{de}{W}\right).
+\]
+The parenthesis is at least \(-w/2\). Integrating gives
+\(\mathcal I(\chi e)\ge N/8-\sqrt{NL_z/6}\).
+It follows from~\eqref{eq:reserve} that
+\[
+ N/8\le\sqrt{7NL_x/8}+\sqrt{NL_z/6},\qquad
+ L_x+L_z\ge3N/200 .
+\]
+
+\paragraph{Conclusion.}
+By~\eqref{eq:single}, the combined \(b^2,d^2\) energy at normalized
+heights \(u/c,w/h\) below \(s\) is at most
+\(Js\), where \(J=\pi^2(c\ell_F+h\ell_P)\).
+Omit the second contribution when \(h=0\). The total energy is
+at most \(N\). Integrating this distribution bound against
+\((1+s)^{-2}\,ds\) gives
+\[
+ 3N/200\le L_x+L_z\le\int_0^\infty
+ \frac{\min(N,Js)}{(1+s)^2}\,ds=J\log(1+N/J).
+\]
+Thus \(N/J<400\), since \(\log(1+x)/x\) decreases for \(x>0\)
+and \(\log401<6\) by summing the exponential series through degree
+thirteen. As \(\pi^2<10\), this proves~\eqref{eq:phasejoint}.
+Taking \(k=K\) gives \(N<8000m^2K\). Taking \(k=m^2\) gives
+\(N<4000m^4\). Replacing each phase by its translate by \(\pi\)
+gives the same bounds for the maximum. We can thus take \(m=2D_\theta\).
+As \(K=2M(A)\) and \(N=2|A|\), the resulting constants are
+\(4\cdot8000=8\cdot4000=32000<14^4\).
+\end{proof}
+
+\paragraph{Consecutive frequencies.}
+The inequality \(K\le m^2\) for the two choices of sign proves
+\(D_\theta^2\ge M(A)/2\). For \(A=\{1,\ldots,n\}\) the Dirichlet
+kernel at \(x=3/(2(2n+1))\) gives
+\[
+ M(A)\ge\tfrac12+\frac1{2\sin(\pi x)}
+ \ge\tfrac12+\frac{2n+1}{3\pi},\qquad D_\theta>\sqrt{n/(3\pi)}.
+\]
+For the matching upper bound use the Rudin--Shapiro construction
+\cite{rudin}. Starting with \(P=Q=1\) of length one, replace a
+pair of length \(l\) by \(P+z^l Q,P-z^l Q\). Each step doubles
+both the length and \(|P|^2+|Q|^2\) on \(|z|=1\).
+Thus on a block of length \(2^j\) one can choose signs to give
+supremum norm at most \(2^{(j+1)/2}\). Split \(1,\ldots,n\)
+into blocks according to the binary expansion of \(n\), translate
+the polynomials by monomials and take real parts. Summing the
+geometric bound gives \(D_\theta\ll\sqrt n\) for this choice of phases.
+
+\subsection{Stability under changes of amplitude}
+
+\begin{proposition}\label{prop:perturb}
+Let \(A\subset\Z_{>0}\) be finite and nonempty. For \(p_a>0\) put
+\(S_j=\sum_A p_a^j\). If
+\[
+ S_2 S_6\le (1+2^{-24})S_4^2 ,
+\]
+then for arbitrary real phases, both the maximum and the negative
+minimum of \(\sum_A p_a\cos(2\pi ax+\theta_a)\) exceed
+\(S_4^{1/4}/30\).
+\end{proposition}
+
+\begin{proof}
+We first record the single resolvent version of the mixed estimate.
+For continuous nonzero \(f\ge0\), \(u=R_t f\), \(b=Du\) and
+continuous \(w_0\ge0\),
+\begin{equation}\label{eq:singlemixed}
+ \mathcal I\bigl((R_t w_0)b^2/u\bigr)
+ \le 68\sqrt{\operatorname{Var}(f)}\,\|w_0\|_2 .
+\end{equation}
+Indeed \(W=\sup_{t>0}R_t w_0\) has \(\|W\|_2\le2\|w_0\|_2\).
+The exponential averages are mixtures of centred interval averages,
+bounded by the mean of the two one-sided maximal functions.
+For the right-sided maximum \(M^+\), the set \(E=\{M^+w_0>s\}\)
+satisfies \(s|E|\le\int_E w_0\). For \(s<\int w_0\) this is immediate.
+Otherwise a primitive of \(w_0-s\) on the line has a finite future
+maximum at each \(x\), attained on \([x,x+1]\) since the primitive
+does not increase under a unit shift. This maximum is constant on each
+component of the lifted set \(E\), and equals the primitive at its
+endpoints. The components are bounded since the complement contains
+a translate of \(\Z\). Integration against \(2\,ds\) and
+Cauchy--Schwarz prove the claimed norm bound for \(M^+\), and
+reflection gives the other direction. The supremum defining \(W\)
+is continuous by uniform continuity of \(w_0\).
+
+For \(0<a<1\) the exponential kernels give
+\[
+ R_{at}^2 f\le\frac{e^{-a}u}{2a(1-a)},\qquad
+ R_{at}^2 W\ge R_{at}^2(R_t w_0)
+ \ge\frac{2+a}{2(1+a)^2}R_t w_0 .
+\]
+The first bound maximizes \((1+r)e^{-(1-a)r}\). For the second,
+the first resolvent kernel \(K_t\) satisfies
+\(K_t(x-y)\ge e^{-|y|/t}K_t(x)\) by the triangle inequality.
+Integrate this factor against the second kernel at scale \(at\).
+Since \(5(1+a)^2\le3(2+a)e^a\) by the quadratic Taylor bound,
+\[
+ \frac{R_t w_0}{u}\le\frac{3}{5a(1-a)}
+                 \frac{R_{at}^2 W}{R_{at}^2 f}.
+\]
+Use \(b(t)=2\int_0^1 B(at)\,da\) as in~\eqref{eq:single}.
+Minkowski and the bound for \(\mathcal I(YB^2/v)\) in the proof of
+Lemma~\ref{lem:mixed}, applied to \(W\), give~\eqref{eq:singlemixed}
+with constant \(4\pi^2(3/5)\sqrt2\cdot2<68\).
+
+Divide all amplitudes by \((S_4/S_2)^{1/2}\), which preserves the
+hypothesis and scales both sides of the conclusion equally. In
+these units \(N=2S_2=2S_4\) and \(\max p_a\ge1\). Use the notation of the proof of
+Theorem~\ref{thm:phases} with
+\[
+ \begin{gathered}
+ F=2\sum_A p_a\cos(2\pi ax+\theta_a),\qquad f=m+F,\qquad m=-\min F,\\
+ H=f*\widetilde f,\qquad k=m^2,\qquad h=0,\qquad c=m^3-m .
+ \end{gathered}
+\]
+Here \(m>\max p_a\) by strictness in the triangle inequality for a
+nonzero Fourier coefficient of the continuous density \(f=m+F\).
+The nonconstant coefficients of \(H\) are \(p_a^2\) on \(\pm A\).
+Thus \(u*\widetilde u=V\) and \(\widetilde u*b=e\) still hold.
+The only projection errors are
+\[
+ H*u=u+c+R_t E,\qquad H*b=b+DR_t E,\qquad E=H*F-F,
+\]
+where \(\|E\|_2^2=2(S_6-2S_4+S_2)\le 2^{-24}N\).
+
+Keep the same \(q,r,\psi,\chi,T\). In the quadratic test the constant
+coefficient divided by two is now
+\(\int u(H*u)q^2-\langle\psi,H*\psi\rangle\).
+Complete the square as in~\eqref{eq:reserve} and integrate in scale.
+This gives
+\[
+ \begin{aligned}
+ A_0+Y&\le L_x+\mathcal I((R_t|E|)b^2/u)+\mathcal I((b-2\psi)DR_t E)\\
+ &\le L_x+69\cdot2^{-12}N ,
+ \end{aligned}
+\]
+by~\eqref{eq:singlemixed}, \(|b-2\psi|\le|b|\) and Parseval.
+The energies for \(b\) use \(2S_2\) and those for \(d,e,V-w\) use
+\(2S_4\), both equal to \(N\). Thus the proof of~\eqref{eq:discr}
+and the third-edge estimates apply unchanged. Since \(h=0\),
+\[
+ N/8\le\mathcal I(\chi e)\le\sqrt{7N(A_0+Y)/8},\qquad
+ L_x\ge(1/56-69\cdot2^{-12})N>N/1024 .
+\]
+Integrating~\eqref{eq:single} as before gives
+\(L_x\le J\log(1+N/J)\) with \(J=\pi^2c\ell_F<10m^4\).
+Thus \(N/J<10000\), since
+\(\log10001<14\log2<14\cdot139/200<10000/1024\)
+by the exponential series through degree five at \(139/200\).
+Consequently \(S_4=N/2<50000m^4<30^4(m/2)^4\).
+A shift of the phases by \(\pi\) treats the maximum.
+\end{proof}
+
+\begin{remark}[Real frequencies]
+Theorems~\ref{thm:main}--\ref{thm:phases} and
+Proposition~\ref{prop:perturb} extend to distinct positive real
+frequencies with infima and suprema on \(\R\). Use long-time means
+for the integrals, with two independent times in the formula for
+\(\mathcal L\). Indeed, write the frequencies as \(n_j\cdot\alpha\)
+with \(n_j\in\Z^d\) and the coordinates of \(\alpha\) rationally
+independent, by clearing denominators in a rational basis.
+The orbit \(t\alpha\bmod1\) is equidistributed on \(\T^d\), as is
+seen by averaging each nonconstant character. Round \(L\alpha\)
+coordinatewise to \(v_L\in\Z^d\). For large \(L\), the integers
+\(n_j\cdot v_L\) are positive and distinct. The laws of \(xv_L\bmod1\)
+for uniform \(x\in\T\) tend weakly to Haar measure, since every fixed
+nonzero integer vector eventually has nonzero pairing with \(v_L\).
+This gives convergence of the integrals, including the continuous
+two-point minimum. Extrema converge as well since every open
+neighbourhood of an extremizer has positive Haar measure.
+Strictness in Theorem~\ref{thm:main} follows from~\eqref{eq:r},
+which bounds \(r\) uniformly away from \(17\), and in
+Theorem~\ref{thm:phases} from the uniform gap below \(400\) in the
+estimate for \(N/J\). The bound in Proposition~\ref{prop:perturb}
+has the same uniform slack since \(800000<30^4\).
+\end{remark}
+
+\appendix
+\numberwithin{equation}{section}
+\section{Odd bands on their own support}\label{sec:triples}
+
+Here we give an independent proof of the cube-root exponent for unit
+coefficients. Its purpose is to isolate a restriction estimate for
+odd square functions, Proposition~\ref{prop:analytic} below.
+There is no lower bound on the density of the support.
+
+\subsection{A convolution defect}
+Put
 \[
  S=A\cup(-A),\qquad N=|S|=2|A|,\qquad m=2M(A),\qquad
  f=m+\sum_{s\in S} e_s .
@@ -235,8 +1082,7 @@ Squaring and integrating bounds the left side of~\eqref{eq:compare}
 by \(8D+2\|G-b\|_2^2\). Apply~\eqref{eq:upper}.
 \end{proof}
 
-\section{Deduction of the cube-root bound}\label{sec:deduction}
-
+\subsection{Deduction of the cube-root exponent}\label{sec:deduction}
 We first state the analytic result used in the proof. For a sequence
 \(Th=(T_jh)_{j\ge0}\), write \(|Th(x)|^2=\sum_j|T_jh(x)|^2\).
 The vector norm \(\|Th\|_2\) uses this pointwise length.
@@ -251,14 +1097,14 @@ for every \(h\in L^2(\T)\) and \(t>0\),
  \|h\|_2^2&\le C_0\left(\|h\|_1^2+
            \int\min\bigl(|h|^2,|Th|^2\bigr)\right).\label{eq:overlap}
 \end{align}
-One may take \(C_1=2^{13}\) and \(C_0=2^{2^{116}}\).
+One may take \(C_1=2^{13}\) and \(C_0=2^{2^{30}}\).
 \end{proposition}
 
 The last inequality forces overlap even when \(h\) is highly concentrated.
 The isometry alone would allow the two functions to have disjoint
 supports. We prove the proposition in Sections~\ref{sec:kernel}--\ref{sec:overlap}.
 
-\begin{proof}[Proof of Theorem~\ref{thm:main} assuming Proposition~\ref{prop:analytic}]
+\begin{proof}[Proof of the exponent assuming Proposition~\ref{prop:analytic}]
 Take \(G=Tf\). Only finitely many bands occur. Each component is odd
 because \(f\) is even, and has spectrum in \(S\).
 Equations~\eqref{eq:conv} and~\eqref{eq:isom} give \(\|G\|_2^2=N\).
@@ -292,10 +1138,10 @@ Set \(L=32C_0C_1\). Subtracting \(N/2\) and substituting
  |A|\le 8C_0(9+20C_1L) M(A)^3\le C_0^3 M(A)^3 .
 \]
 The last inequality follows from \(8(9+640C_1^2)<2^{40}<C_0\).
-This gives the asserted \(c=C_0^{-1}\).
+This gives \(M(A)\ge C_0^{-1}|A|^{1/3}\).
 \end{proof}
 
-\section{Odd Fourier bands}\label{sec:kernel}
+\subsection{Odd Fourier bands}\label{sec:kernel}
 
 We give a concrete cutoff to keep the constants explicit. Put
 \(\theta(t)=\tfrac{\pi}{2}(3t^2-2t^3)\) on \([0,1]\), and define
@@ -324,7 +1170,7 @@ Parseval gives~\eqref{eq:isom}, \(\|T_j\|_{2\to2}\le1\), and
 The partial sums have multipliers in \([0,1]\), so convergence follows
 by dominated convergence on the Fourier coefficients.
 
-\subsection{Kernel estimates}\label{sec:kernelest}
+\subsubsection{Kernel estimates}\label{sec:kernelest}
 
 Write \(d(x,y)\) for circle distance, \(d=d(x,0)\) and \(s=2^j\).
 We claim
@@ -361,13 +1207,11 @@ nonzero coefficients of modulus at most \(1\) for \(K_j\) and
 Integrating~\eqref{eq:kernels} on both sides of zero yields, for \(R>0\),
 \begin{equation}\label{eq:kernelint}
  \|K'_j\|_1\le1024s,\quad
- \int_{d>R/s}|K_j|\le\frac{32}{R},\quad
- \int_{\T} d^{1/2}|K_j(x)|\,dx\le96s^{-1/2}.
+ \int_{d>R/s}|K_j|\le\frac{32}{R}.
 \end{equation}
-For the last bound, \(32\int_0^\infty t^{1/2}\min(1,t^{-2})\,dt
-=32(2/3+2)<96\).
 
-\subsection{The weak type estimate}\label{sec:weak}
+
+\subsubsection{The weak type estimate}\label{sec:weak}
 
 We prove~\eqref{eq:weak}. It suffices to consider \(t>\|h\|_1\).
 In the dyadic grid on \([0,1)\), take the maximal intervals \(I\)
@@ -404,7 +1248,7 @@ most \(3\|h\|_1/t\). Chebyshev's inequality off their union at height
 \(t/2\), together with the estimate for \(h_0\), proves~\eqref{eq:weak}
 with \(8+3+4\cdot1088<2^{13}\).
 
-\section{Two localization estimates}\label{sec:local}
+\subsection{Two localization estimates}\label{sec:local}
 
 The remaining task is to prove~\eqref{eq:overlap}. We first show that
 the Haar energy of a function supported on \(E\) is small on intervals
@@ -493,88 +1337,82 @@ every traversal of the circle. For each integer \(r\ge1\), put
 \begin{equation}\label{eq:observe}
  \left(\sum_{J\in\mathcal J}\int_J |w|^2\right)^{1/2}
  \le\sqrt P\, A_r\|\ind_E w\|_2+
-     \sqrt P\,(1+A_r)\frac{(2\pi R)^r}{r!}\|w\|_2 .
+     2\sqrt P\,(1+2\pi R)\frac{(2\pi R)^r}{r!}\|w\|_2 .
 \end{equation}
 \end{lemma}
 
 \begin{proof}
-First let \(p\) be an algebraic polynomial of degree at most \(r-1\)
-on an interval \(J\) of positive length. On a subset of \(E\cap J\)
-of length at least \(\eta|J|/2\),
+On a subset of \(E\cap J\) of length at least \(\eta|J|/2\),
 \[
- |p|\le\left(\frac{2}{\eta|J|}\right)^{1/2}\|p\|_{L^2(E\cap J)} .
+ |w|\le\left(\frac{2}{\eta|J|}\right)^{1/2}\|w\|_{L^2(E\cap J)} .
 \]
-Choose \(r\) points in this subset separated by
-\(\rho=\eta|J|/(4r)\), successively removing a neighbourhood of radius
-\(\rho\) about each chosen point. The first \(r-1\) removals cannot
-exhaust the subset. Order the points increasingly. The \(i\)-th
-denominator in Lagrange interpolation has modulus at least
-\(\rho^{r-1}i!(r-1-i)!\) for \(0\le i<r\).
-Each numerator is bounded by \(|J|^{r-1}\) on \(J\), whence
+Choose \(r\) points there separated by \(\rho=\eta|J|/(4r)\),
+successively removing a neighbourhood of radius \(\rho\) about each
+chosen point. The first \(r-1\) removals cannot exhaust the subset.
+Order the points increasingly and interpolate \(w\) at them by a
+polynomial \(p\) of degree less than \(r\). The denominator of the
+\(i\)-th Lagrange basis polynomial has modulus at least
+\(\rho^{r-1}i!(r-1-i)!\), \(0\le i<r\), while the numerator is
+bounded by \(|J|^{r-1}\). Thus
 \[
  \|p\|_{L^2(J)}
- \le \sqrt{2/\eta}\,\frac{(8r/\eta)^{r-1}}{(r-1)!}
-                 \|p\|_{L^2(E\cap J)}
- \le A_r\|p\|_{L^2(E\cap J)} .
+ \le\sqrt{2/\eta}\frac{(8r/\eta)^{r-1}}{(r-1)!}
+ \|w\|_{L^2(E\cap J)}
+ \le A_r\|w\|_{L^2(E\cap J)}
 \]
-Here \(r^{r-1}/(r-1)!=r^r/r!\le e^r\).
-
-On each \(J\), take the Taylor polynomial \(p\) of \(w\) at the
-left endpoint through degree \(r-1\). The integral remainder satisfies
+by \(r^r/r!\le e^r\). Interpolating the actual observations leaves
+the remainder free of the factor \(A_r\). The Lagrange remainder
+formula applied to real and imaginary parts gives
 \[
- \|w-p\|_{L^2(J)}\le\frac{|J|^r}{r!}\|w^{(r)}\|_{L^2(J)}
+ \|w-p\|_{L^2(J)}
+ \le \frac{2|J|^r}{r!}
+ \bigl(\|w^{(r)}\|_{L^2(J)}+|J|\|w^{(r+1)}\|_{L^2(J)}\bigr).
 \]
-by Young's inequality for the kernel \(t^{r-1}/(r-1)!\) on
-\([0,|J|]\). The polynomial estimate costs the remainder once
-on \(J\) and \(A_r\) times on \(E\cap J\). Taking square sums gives
-\eqref{eq:observe} by the multiplicity bound and Parseval's estimate
-\(\|w^{(r)}\|_2\le(2\pi B)^r\|w\|_2\).
+Indeed the expression in parentheses bounds
+\(|J|^{1/2}\sup_J|w^{(r)}|\) by averaging and the fundamental theorem
+of calculus. Take square sums, use the multiplicity bound and apply
+\(\|w^{(i)}\|_2\le(2\pi B)^i\|w\|_2\) for \(i=r,r+1\).
 \end{proof}
 
-\section{Overlap on an arbitrary support}\label{sec:overlap}
+\subsection{Overlap on an arbitrary support}\label{sec:overlap}
 
-\subsection{Separation of scales}
+\subsubsection{Separation of scales}
 
 For all \(j,k\ge0\) and all \(v\in L^2(\T)\) we have
 \begin{equation}\label{eq:separation}
- \|d_kT_j^*v\|_2\le512\,2^{-|j-k|/2}\|v\|_2 .
+ \|d_kT_j^*v\|_2\le c_{j-k}\|v\|_2,\qquad
+ c_a=\begin{cases}4\pi\,2^a,&a\le0,\\3\,2^{-a/2},&a>0.\end{cases}
 \end{equation}
 For \(k\ge j\), subtract the mean of \(T_j^*v\) on each \(I\in\D_k\).
-The interval Poincar\'e inequality, with constant at most \(|I|\),
-and the Fourier support bound give
+The interval Poincar\'e inequality and the Fourier support bound give
 \[
  \|d_kT_j^*v\|_2\le2^{-k}\|(T_j^*v)'\|_2
               \le4\pi\,2^{j-k}\|v\|_2 .
 \]
-
-For \(j>k\), use duality and set \(g=d_kv\). This is constant on
-successive intervals of length \(\ell=2^{-k-1}\), with values \(g_i\)
-indexed cyclically. For \(d=d(y,0)\le\ell\),
+For \(j>k\), use duality and put \(g=d_kv\). It is constant on
+\(l=2^{k+1}\) equal cells. If \(\gamma_r\) is the discrete Fourier
+transform of the cell values normalized by \(1/l\), then
+\(\sum_{r=0}^{l-1}|\gamma_r|^2=\|g\|_2^2\), and integration on the
+cells gives
 \[
- \|g(\cdot-y)-g\|_2^2
- = d\sum_i|g_i-g_{i-1}|^2\le 4d\ell^{-1}\|g\|_2^2 .
+ |\widehat g(n)|=\left|\frac{\sin(\pi n/l)}{\pi n/l}\right|
+                  |\gamma_{n\bmod l}|\qquad(n\ne0).
 \]
-The same bound holds for \(d>\ell\) by the triangle inequality.
-Since \(K_j\) has mean zero, subtract \(g\) under the convolution.
-By~\eqref{eq:kernelint},
-\[
- \|T_jg\|_2
- \le 2\ell^{-1/2}\|g\|_2\int d(y,0)^{1/2}|K_j(y)|\,dy
- \le 192\sqrt2\,2^{(k-j)/2}\|v\|_2 .
-\]
-Taking adjoints proves~\eqref{eq:separation}.
+In band \(j\) the factor is at most \(4\cdot2^{k-j}/\pi\), and
+each residue occurs at most \(1+2^{j+2}/l\le3\cdot2^{j-k}\) times.
+Thus \(\|T_jg\|_2\le3\cdot2^{(k-j)/2}\|v\|_2\), as required.
 
-\subsection{Restriction to the support}
+\subsubsection{Restriction to the support}
 
-Fix the numerical parameters
+Fix
 \[
- \delta=2^{-12},\qquad K=32,\qquad \epsilon=2^{-10},\qquad
- R_0=2^{16},\qquad r=2^{108},\qquad B_*=2^{25+68r}.
+ \delta=2^{-12},\quad \epsilon=2^{-8},\quad
+ R_0=2^{14},\quad r=2^{23},\quad B_*=2^{12+42r}.
 \]
 We claim that every \(h\in L^2(\T)\) supported on a measurable set
 \(E\) satisfies
 \begin{equation}\label{eq:support}
- \tfrac58\|h\|_2\le\Big|\int h\Big|+65 B_*\|\ind_E Th\|_2 .
+ \tfrac58\|h\|_2\le\Big|\int h\Big|+23 B_*\|\ind_E Th\|_2 .
 \end{equation}
 Write \(w_j=T_jh\), and let \(D_k\) be the union of \(I\in\D_k\) with
 \(p_I>\delta\). By Lemma~\ref{lem:sparse} the norm of
@@ -587,15 +1425,14 @@ offset \(a=j-k\), each nonnegative \(j\) occurs at most once as \(k\)
 varies. By~\eqref{eq:separation} the contribution of this offset has
 norm at most
 \[
- 512\,2^{-|a|/2}\left(\sum_{j\ge0}\|w_j\|_2^2\right)^{1/2}
- \le 512\,2^{-|a|/2}\|h\|_2 .
+ c_a\left(\sum_{j\ge0}\|w_j\|_2^2\right)^{1/2}
+ \le c_a\|h\|_2 .
 \]
-Thus the offsets \(|a|>K\) cost in total at most \(\|h\|_2/8\),
-since \(1024\cdot2^{-K/2}/(\sqrt2-1)<1/8\). These bounds also
-justify summation by offsets. One can first truncate~\eqref{eq:reconstruct}
-and then use the contractivity of Haar analysis into \(\ell^2(L^2)\).
-
-For \(|j-k|\le K\) we prove
+The offsets outside \([-8,14]\) cost at most \(\|h\|_2/8\),
+since \(4\pi\,2^{-8}+3\cdot2^{-7}/(\sqrt2-1)<1/8\).
+Absolute summability justifies summation by offsets, first truncating
+\eqref{eq:reconstruct} and then using contractivity of Haar analysis.
+For \(-8\le j-k\le14\) we prove
 \begin{equation}\label{eq:near}
  \|\ind_{D_k}d_kT_j^*w_j\|_2
  \le B_*\|\ind_E w_j\|_2+\epsilon\|w_j\|_2 .
@@ -614,37 +1451,32 @@ multiplier bound.
 The latter norm is at most the square sum of the \(L^2(J)\) norms of
 \(w_j\). Each enlargement has length \(2^{-k}+2R_0 2^{-j}\), so
 \[
- 2^{j+1}|J|\le 2^{K+1}+4R_0\le2^{34},\qquad
+ 2^{j+1}|J|\le 2^{15}+4R_0\le2^{17},\qquad
  \frac{|E\cap J|}{|J|}
- \ge \frac{\delta}{1+2R_0 2^K}\ge2^{-62}.
+ \ge\frac{\delta}{1+2R_0 2^8}\ge2^{-36}.
 \]
 The lifted centres, including all integer translates, lie on a grid of
-mesh \(2^{-k}\). Counting centres within half the enlarged length of a
-given point gives multiplicity at most \(3+2R_0 2^K\le2^{50}\), even
-when an enlargement covers the circle several times.
-
-Apply Lemma~\ref{lem:observe} to the polynomial \(w_j\) of degree at most
-\(2^{j+1}\), with \(R=2^{34}\), \(\eta=2^{-62}\) and \(P=2^{50}\).
-Then \(A_r=2^{68r}\) and \(\sqrt P A_r=B_*\).
-As \(r!\ge(r/e)^r\), the error coefficient satisfies
+mesh \(2^{-k}\). Counting them within half the enlarged length gives
+multiplicity at most \(3+2R_0 2^8\le2^{24}\), even when an enlargement
+covers the circle several times.
+Apply Lemma~\ref{lem:observe} to \(w_j\) with \(B=2^{j+1}\),
+\(R=2^{17}\), \(\eta=2^{-36}\) and \(P=2^{24}\).
+Then \(A_r=2^{42r}\) and \(\sqrt P A_r=B_*\). The error coefficient
+satisfies
 \[
- \sqrt P(1+A_r)\frac{(2\pi R)^r}{r!}
- \le 2^{26}\left(\frac{e\,2^{105}}{r}\right)^r
- \le 2^{26-r}\le\epsilon/2 .
+ 2\sqrt P(1+2\pi R)\frac{(2\pi R)^r}{r!}
+ \le2^{34}(2\pi e R/r)^r\le 2^{34-r}\le\epsilon/2 .
 \]
-This proves~\eqref{eq:near}. Taking the square sum for each fixed offset
-and then adding the \(2K+1=65\) bounds gives at most
-\[
- 65B_*\|\ind_E Th\|_2+65\epsilon\|h\|_2
- \le65B_*\|\ind_E Th\|_2+\tfrac18\|h\|_2 .
-\]
+This proves~\eqref{eq:near}. Taking square sums at each offset and
+adding the \(23\) bounds costs at most
+\(23 B_*\|\ind_E Th\|_2+\|h\|_2/8\), since \(23\epsilon\le1/8\).
 Haar orthogonality and density of dyadic step functions give
 \(\|h\|_2^2=|\int h|^2+\sum_k\|d_kh\|_2^2\). Adding the mean and the
 bounds for sparse intervals, distant scales and nearby scales gives
 \eqref{eq:support}, since the three errors sum to at most
 \(3\|h\|_2/8\).
 
-\subsection{From restriction to overlap}
+\subsubsection{From restriction to overlap}
 
 \begin{proof}[Completion of the proof of Proposition~\ref{prop:analytic}]
 For arbitrary \(h\in L^2(\T)\), choose
@@ -658,17 +1490,17 @@ most \(W\). By~\eqref{eq:isom},
  \le\|\ind_E Th\|_2+\|T(\ind_{\T\setminus E}h)\|_2\le2W.
 \]
 Apply~\eqref{eq:support} to \(\ind_E h\), whose mean has modulus
-at most \(\|h\|_1\), and add back the discarded part. With \(B'=65B_*\)
+at most \(\|h\|_1\), and add back the discarded part. With \(B'=23B_*\)
 this gives
 \[
  \|h\|_2\le 2\|h\|_1+5B'W,\qquad
  \|h\|_2^2\le32(B')^2(\|h\|_1^2+W^2).
 \]
-Since \(32(B')^2\le2^{69+136r}\le 2^{256r}=2^{2^{116}}\),
+Since \(32(B')^2\le2^{39+84r}\le 2^{128r}=2^{2^{30}}\),
 this proves~\eqref{eq:overlap} and completes the argument.
 \end{proof}
 
-\section{The cubic defect and the exponent}\label{sec:barrier}
+\subsection{The cubic defect and the exponent}\label{sec:barrier}
 
 Before fixing the threshold \(t\), the estimates of
 Section~\ref{sec:deduction} give
@@ -723,12 +1555,11 @@ inequality. The example itself has \(M(A)\asymp\sqrt{|A|}\) and
 leaves room for stronger lower bounds by other estimates.
 \end{remark}
 
-\clearpage
-\appendix
 \section{Circle conjugation and the logarithmic loss}\label{sec:scalar}
 
-Circle conjugation gives a shorter proof of a weaker estimate with
-a smaller numerical factor in the bound for \(N\). With
+For comparison we replace the entire vector of bands by a single
+conjugate function. The same defect inequality then incurs a
+logarithm at each of two conjugations. With
 \(\ell=1+\log(2N)\), we prove
 \begin{equation}\label{eq:scalar}
  N\le7350\,m^3\ell^4 .
@@ -797,19 +1628,17 @@ of \(n=|A|\), the resulting estimate is
  M(A)\ge\left(\frac{n}{29400\,(1+\log(4n))^4}\right)^{1/3}.
 \]
 
-\clearpage
 \section*{Computational checks}
-The accompanying \texttt{verify.py} checks the numerical inequalities
-used to choose the constants and tests the convolution identities on
-finite groups. It also tests the sparse Haar estimate on finite trees
-and the difference counts in Section~\ref{sec:barrier}. All calculations
-use integers or rational numbers. The proofs above are independent of
-these computations.
+The accompanying \texttt{verify.py} checks numerical inequalities
+and polynomial identities using integers and rational numbers.
+It tests finite analogues of the convolution identities and the
+sparse Haar estimate, and checks the difference counts in
+Section~\ref{sec:barrier}. The proofs are independent of these tests.
 
-\section*{Author contributions and AI disclosure}
+\section*{Author contributions and use of AI}
 Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \setlength{\itemsep}{0.55em}
 
 \bibitem{bedert}
@@ -835,10 +1664,28 @@ upper bound for Chowla's cosine problem},
 \href{https://doi.org/10.5281/zenodo.25299082}{Zenodo, doi:10.5281/zenodo.25299082}
 (2026).
 
+\bibitem{erdelyi}
+T.~Erd\'elyi,
+\emph{Bourgain--Ruzsa type estimates for the maximum and minimum of
+Littlewood cosine polynomials on the real line},
+\arxiv{2607.21877v1} (2026).
+
 \bibitem{jmtz}
 Z.~Jin, A.~Milojevi\'c, I.~Tomon and S.~Zhang,
 \emph{From small eigenvalues to large cuts, and Chowla's cosine problem},
 \arxiv{2509.03490v2} (2025).
+
+\bibitem{konyagin}
+S.~V.~Konyagin,
+\emph{On a problem of Littlewood},
+\href{https://doi.org/10.1070/IM1982v018n02ABEH001386}{Math. USSR-Izv.
+\textbf{18} (1982), 205--225}.
+
+\bibitem{rudin}
+W.~Rudin,
+\emph{Some theorems on Fourier coefficients},
+\href{https://doi.org/10.1090/S0002-9939-1959-0116184-5}{Proc. Amer. Math.
+Soc. \textbf{10} (1959), 855--859}.
 
 \bibitem{shankar5}
 A.~Shankar,
@@ -855,6 +1702,11 @@ F.~Yip,
 \emph{Lower bounds for the magnitude of the minimum eigenvalue of graphs
 with applications to MaxCut and Chowla's cosine problem},
 \arxiv{2610.01657v2} (2026).
+
+\bibitem{zeng}
+Q.~Zeng,
+\emph{MaxCut in \(H\)-free graphs and Chowla's cosine problem},
+\arxiv{2612.45635v1} (2026).
 
 \bibitem{zhang}
 \emph{A prime-square counterexample to Chowla's cosine conjecture},
